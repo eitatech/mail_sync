@@ -1,0 +1,51 @@
+[package]
+name = "mail_sync"
+version = "0.99.1"
+edition = "2021"
+
+# Optimize Release Binary
+[profile.release]
+strip = true  # Automatically strip symbols from the binary.
+opt-level = "z"  # Optimize for size.
+lto = true # Enable Link Time Optimization (LTO)
+codegen-units = 1 # Reduce Parallel Code Generation Units
+
+[dependencies]
+# Error & Logs
+anyhow = "1.0"
+tracing = "0.1"
+tracing-log = "0.2"
+tracing-subscriber = { version = "0.3", features = ["time"] }
+time = { version = "0.3.36", features = ["local-offset"] }
+
+# Parse
+serde = { version = "1.0.200", features = ["serde_derive"] }
+toml = "0.8.12"
+
+# CLI
+clap = { version = "4.5.4", features = ["derive"] }
+clap-verbosity-flag = "2.2.0"
+
+# IMAP
+imap = "3.0.0-alpha.15"
+imap-proto = "0.16"
+native-tls = "0.2.11"
+
+# Progress
+indicatif = "0.17"
+console = "0.15"
+
+# CSV
+csv = "1.3"
+
+# Maildir naming
+sha2 = "0.10"
+
+# Tables
+comfy-table = "7.1"
+
+# Colors
+owo-colors = "4.1"
+
+# IMAP UTF-7 decoding
+utf7-imap = "0.3"
